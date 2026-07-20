@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proyecto Vinculación - El Caballero y las Espuelas de Oro | UE PJA</title>
+    <style>
+        :root {
+            --primary: #4E8E3A;
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Times New Roman', Times, serif;
+            background-color: #eaf7ff;
+            color: #222222;
+            line-height: 1.6;
+        }
+
+        /* HEADER */
+        header {
+            background-color: #4E8E3A;
+            color: white;
+            padding: 20px 40px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        header h1 { font-size: 1.8rem; margin: 0; }
+        header img { height: 110px; width: auto; border-radius: 8px; }
+
+        /* NAVEGACIÓN */
+        nav {
+            background-color: white;
+            padding: 15px 40px;
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            justify-content: center;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+            position: sticky;
+            top: 78px;
+            z-index: 99;
+        }
+        nav a {
+            color: black;
+            text-decoration: none;
+            font-weight: bold;
+            padding: 10px 16px;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+        }
+        nav a:hover {
+            background-color: #4E8E3A;
+            color: white;
+        }
+
+        /* Submenú */
+        .dropdown { position: relative; display: inline-block; }
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background-color: white;
+            min-width: 220px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+            border-radius: 8px;
+            z-index: 100;
+            top: 100%;
+            left: 0;
+        }
+        .dropdown-content a {
+            color: black;
+            padding: 12px 20px;
+            display: block;
+        }
+        .dropdown-content a:hover {
+            background-color: #f0f0f0;
+            color: #4E8E3A;
+        }
+        .dropdown:hover .dropdown-content { display: block; }
+
+        /* Título innovador */
+        .main-title {
+            text-align: center;
+            font-size: 3.2rem;
+            font-weight: 900;
+            background: linear-gradient(90deg, #4E8E3A, #2c7a7b, #4E8E3A);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            padding: 50px 20px 30px;
+            margin: 20px auto;
+            letter-spacing: -2px;
+            text-shadow: 0 4px 15px rgba(78, 142, 58, 0.3);
+            position: relative;
+        }
+        .main-title::after {
+            content: '';
+            position: absolute;
+            bottom: 15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 120px;
+            height: 5px;
+            background: linear-gradient(90deg, #4E8E3A, #f0b812);
+            border-radius: 10px;
+        }
+
+        /* Recuadro */
+        .recuadro {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 40px 35px;
+            background-color: #a0d8ff;
+            color: #1a3c5e;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            text-align: center;
+        }
+
+        /* Botón Pestaña */
+        .pestana {
+            background-color: #f0b812;
+            color: #1a3c5e;
+            font-family: 'Times New Roman', Times, serif;
+            font-size: 1.2rem;
+            font-weight: 700;
+            padding: 16px 40px;
+            border-radius: 14px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-block;
+            text-decoration: none;
+            border: none;
+        }
+        .pestana:hover {
+            transform: translateY(-4px) scale(1.05);
+            box-shadow: 0 12px 25px rgba(0,0,0,0.25);
+            background-color: #ffcb3d;
+        }
+
+        /* MODAL (Ventana Emergente) */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            align-items: center;
+            justify-content: center;
+        }
+        .modal-content {
+            background-color: #fff;
+            width: 90%;
+            max-width: 900px;
+            height: 85vh;
+            border-radius: 16px;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+        .modal-header {
+            padding: 15px 25px;
+            background-color: #4E8E3A;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-shrink: 0;
+        }
+        .close {
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .modal-body {
+            overflow-y: auto;
+            padding: 35px 45px;
+            background-color: #fffdf7;
+        }
+        .modal-body p {
+            font-family: 'Times New Roman', Times, serif;
+            font-size: 1.1rem;
+            line-height: 1.9;
+            color: #1a3c5e;
+            text-align: justify;
+            margin-bottom: 20px;
+        }
+
+        .video-section {
+            text-align: center;
+            padding: 50px 20px;
+            background-color: #f8f9fa;
+        }
+        video {
+            max-width: 100%;
+            width: 820px;
+            border-radius: 16px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
+        }
+
+        .actividades-section {
+            max-width: 1200px;
+            margin: 50px auto;
+            padding: 0 20px;
+        }
+        .actividades-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+        .quiz-container {
+            padding: 20px;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+        iframe { width: 100%; height: 600px; border: none; border-radius: 12px; }
+
+        .actividad-extra {
+            min-height: 600px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        footer {
+            background-color: #1e364e;
+            color: white;
+            padding: 50px 40px 30px;
+            margin-top: 80px;
+        }
+        footer .footer-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            gap: 20px;
+        }
+        footer .footer-content > div {
+            flex: 1 1 250px;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        @media (max-width: 900px) {
+            .actividades-grid { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 768px) {
+            .main-title { font-size: 2.4rem; }
+            nav { flex-direction: column; gap: 10px; }
+            .modal-body { padding: 25px; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>PROYECTO VINCULACIÓN CON LA SOCIEDAD</h1>
+        <img src="imagen8.png" alt="Logo UNL" height="110">
+    </header>
+
+    <nav>
+        <a href="index.html">Inicio</a>
+        <a href="Institucion_Educativa.html">Institución Educativa</a>
+        <div class="dropdown">
+            <a href="#" style="cursor: default;">📘 Cuentos</a>
+            <div class="dropdown-content">
+                <a href="Cuento.html">Cuento 1</a>
+                <a href="Cuento2.html">Cuento 2</a>
+                <a href="Cuento3.html">Cuento 3</a>
+                <a href="Cuento4.html">Cuento 4</a>
+            </div>
+        </div>
+    </nav>
+
+    <h1 class="main-title">Cuentos, Tradiciones y Leyendas</h1>
+
+    <div class="recuadro">
+        <h2>LEYENDA DE LA PROVINCIA DE LOJA</h2>
+        <p style="text-align: justify; font-size: 1.15rem; margin-top: 15px;">
+            El Caballero y las Espuelas de Oro es una de las leyendas más conocidas de la provincia de Loja...
+        </p>
+    </div>
+
+    <div style="text-align: center; margin: 40px 0;">
+        <button onclick="abrirModal()" class="pestana">
+            📖 El Caballero y las Espuelas de Oro
+        </button>
+    </div>
+
+    <!-- MODAL -->
+    <div id="modalCuento" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>El Caballero y las Espuelas de Oro - Cuento Interactivo</h3>
+                <span class="close" onclick="cerrarModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <p>Durante la Feria de Septiembre en Loja, la ciudad se llenaba de visitantes. Entre ellos llegaron cuatro jóvenes piuranas, hermosas y refinadas. Por envidia, las mujeres del pueblo les negaron hospedaje. Un hacendado lojano les ofreció una hacienda abandonada en las afueras, y allí se instalaron.</p>
+
+                <p>La casa fue restaurada y pronto se convirtió en el lugar de fiestas nocturnas. Las jóvenes recibían invitados y la música, el vino y la danza llenaban el ambiente. Pero nadie imaginaba que en aquel lugar antiguo empezaba a gestarse algo más oscuro.</p>
+
+                <p>Una noche apareció un hombre alto, vestido de negro, con espuelas de oro que brillaban al andar. Nadie lo había visto llegar, pero todos sintieron su presencia. Bailaba en silencio y, al final de cada noche, dejaba una bolsa llena de oro. Su frase constante durante el baile era: «que se te hunda, que se te hunda».</p>
+
+                <p>Pronto las jóvenes lo aceptaron como un invitado más. Las visitas aumentaban, pero algo en él causaba inquietud entre algunos asistentes. Al tener tanto oro, las jóvenes contrataron una sirvienta. Nadie del pueblo quiso el trabajo, así que llevaron a una mujer humilde que vivía con su hijo cerca del río Malacatos.</p>
+
+                <p>La sirvienta se mantenía al margen, pero una noche, al escuchar al niño llorar, se acercó al salón y observó. El niño decía que temía a aquel hombre. La madre, aterrada, rezó con fervor: «santo Dios, santo fuerte, santo inmortal». Al escuchar la oración, el caballero gritó, dio un salto y atravesó el techo. Con un estruendo repitió su espantosa frase: «que se te hunda, que se te hunda».</p>
+
+                <p>En ese instante el suelo del salón se abrió. Todos los presentes fueron tragados por la tierra: los invitados, las jóvenes piuranas, todos, menos la sirvienta y su hijo, quienes fueron protegidos por su fe.</p>
+
+                <p>Durante días, del agujero surgió un humo espeso, como si el infierno mismo hubiera respirado allí. La casa quedó desierta, ennegrecida por dentro, como quemada. Nadie volvió a pisarla. Los vecinos susurraban la historia por generaciones: que el diablo se había presentado con espuelas de oro y que la vanidad y el deseo habían abierto la puerta al castigo.</p>
+
+                <p>Desde entonces, la leyenda del Caballero de las Espuelas de Oro sigue viva, como advertencia para quienes se dejan deslumbrar por la riqueza fácil y los encantos sin alma.</p>
+
+                <p style="text-align: center; font-weight: bold;">Fin.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="video-section">
+        <h2 style="color: #1a3c5e; margin-bottom: 25px;">Video del Cuento</h2>
+        <video controls>
+            <source src="El caballero y las espuelas de oro Daniela Andrade .mp4" type="video/mp4">
+            Tu navegador no soporta el elemento de video.
+        </video>
+    </div>
+
+    <div class="actividades-section">
+        <h2 style="text-align: center; color: #1a3c5e; margin-bottom: 30px;">Actividades</h2>
+        <div class="actividades-grid">
+            <div class="quiz-container">
+                <h2>Cuestionario Interactivo</h2>
+                <iframe src="https://wayground.com/join?gc=34237257" allowfullscreen></iframe>
+            </div>
+            <div class="actividad-extra">
+                <iframe allow="fullscreen; autoplay; allow-top-navigation-by-user-activation" allowfullscreen width="795" height="690" frameborder="0" src="https://es.educaplay.com/juego/29956223-actividad_leyenda_espuelas_de_oro.html"></iframe>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <div>
+                <img src="imagen3.png" alt="Logo UE PJA" style="height: 180px; border-radius: 12px;">
+            </div>
+            <div>
+                <strong>Barrio San Sebastián</strong><br>
+                Loja - Ecuador<br><br>
+                ☎️ <strong>07 257-0916</strong> Teléfono de la institución<br>
+                📧 <strong>uepja.edu.ec</strong> Correo de la institución<br><br>
+                <a href="https://maps.app.goo.gl/s2GG83kJZN9yPL1BA" target="_blank" style="color: #a0d8ff;">
+                    📍 Ver ubicación en el mapa
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function abrirModal() {
+            document.getElementById('modalCuento').style.display = 'flex';
+        }
+
+        function cerrarModal() {
+            document.getElementById('modalCuento').style.display = 'none';
+        }
+
+        window.onclick = function(event) {
+            const modal = document.getElementById('modalCuento');
+            if (event.target === modal) {
+                cerrarModal();
+            }
+        }
+    </script>
+</body>
+</html>

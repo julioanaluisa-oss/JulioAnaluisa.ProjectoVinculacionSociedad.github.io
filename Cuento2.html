@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proyecto Vinculación - Leyenda Los Gagones | UE PJA</title>
+    <style>
+        :root {
+            --primary: #4E8E3A;
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Times New Roman', Times, serif;
+            background-color: #eaf7ff;
+            color: #222222;
+            line-height: 1.6;
+        }
+
+        /* HEADER */
+        header {
+            background-color: #4E8E3A;
+            color: white;
+            padding: 20px 40px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        header h1 { font-size: 1.8rem; margin: 0; }
+        header img { height: 110px; width: auto; border-radius: 8px; }
+
+        /* NAVEGACIÓN */
+        nav {
+            background-color: white;
+            padding: 15px 40px;
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            justify-content: center;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+            position: sticky;
+            top: 78px;
+            z-index: 99;
+        }
+        nav a {
+            color: black;
+            text-decoration: none;
+            font-weight: bold;
+            padding: 10px 16px;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+        }
+        nav a:hover {
+            background-color: #4E8E3A;
+            color: white;
+        }
+
+        /* Submenú */
+        .dropdown { position: relative; display: inline-block; }
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background-color: white;
+            min-width: 220px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+            border-radius: 8px;
+            z-index: 100;
+            top: 100%;
+            left: 0;
+        }
+        .dropdown-content a {
+            color: black;
+            padding: 12px 20px;
+            display: block;
+        }
+        .dropdown-content a:hover {
+            background-color: #f0f0f0;
+            color: #4E8E3A;
+        }
+        .dropdown:hover .dropdown-content { display: block; }
+
+        /* Título innovador */
+        .main-title {
+            text-align: center;
+            font-size: 3.2rem;
+            font-weight: 900;
+            background: linear-gradient(90deg, #4E8E3A, #2c7a7b, #4E8E3A);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            padding: 50px 20px 30px;
+            margin: 20px auto;
+            letter-spacing: -2px;
+            text-shadow: 0 4px 15px rgba(78, 142, 58, 0.3);
+            position: relative;
+        }
+        .main-title::after {
+            content: '';
+            position: absolute;
+            bottom: 15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 120px;
+            height: 5px;
+            background: linear-gradient(90deg, #4E8E3A, #f0b812);
+            border-radius: 10px;
+        }
+
+        /* Recuadro */
+        .recuadro {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 40px 35px;
+            background-color: #a0d8ff;
+            color: #1a3c5e;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            text-align: center;
+        }
+
+        /* Botón Pestaña */
+        .pestana {
+            --c1: #4E8E3A;
+            --c2: #f0b812;
+            font-family: 'Times New Roman', Times, serif;
+            font-size: 1.2rem;
+            font-weight: 700;
+            padding: 16px 40px;
+            border-radius: 14px;
+            border: 3px solid var(--c2);
+            background-color: transparent;
+            color: var(--c2);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-block;
+            text-decoration: none;
+            position: relative;
+            overflow: hidden;
+        }
+        .pestana:hover {
+            transform: translateY(-4px) scale(1.05);
+            box-shadow: 0 12px 25px rgba(0,0,0,0.25);
+            background-color: #ffcb3d;
+            color: #1a3c5e;
+        }
+
+        /* MODAL (Ventana Emergente) */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            align-items: center;
+            justify-content: center;
+        }
+        .modal-content {
+            background-color: #fff;
+            width: 90%;
+            max-width: 900px;
+            height: 85vh;
+            border-radius: 16px;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+        .modal-header {
+            padding: 15px 25px;
+            background-color: #4E8E3A;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-shrink: 0;
+        }
+        .close {
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .modal-body {
+            overflow-y: auto;
+            padding: 35px 45px;
+            background-color: #fffdf7;
+        }
+        .modal-body p {
+            font-family: 'Times New Roman', Times, serif;
+            font-size: 1.1rem;
+            line-height: 1.9;
+            color: #1a3c5e;
+            text-align: justify;
+            margin-bottom: 20px;
+        }
+
+        .video-section {
+            text-align: center;
+            padding: 50px 20px;
+            background-color: #f8f9fa;
+        }
+        video {
+            max-width: 100%;
+            width: 820px;
+            border-radius: 16px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
+        }
+
+        .actividades-section {
+            max-width: 1200px;
+            margin: 50px auto;
+            padding: 0 20px;
+        }
+        .actividades-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+        .quiz-container {
+            padding: 20px;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+        iframe { width: 100%; height: 600px; border: none; border-radius: 12px; }
+
+        .actividad-extra {
+            min-height: 600px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        footer {
+            background-color: #1e364e;
+            color: white;
+            padding: 50px 40px 30px;
+            margin-top: 80px;
+        }
+        footer .footer-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            gap: 20px;
+        }
+        footer .footer-content > div {
+            flex: 1 1 250px;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        @media (max-width: 900px) {
+            .actividades-grid { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 768px) {
+            .main-title { font-size: 2.4rem; }
+            nav { flex-direction: column; gap: 10px; }
+            .modal-body { padding: 25px; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>PROYECTO VINCULACIÓN CON LA SOCIEDAD</h1>
+        <img src="imagen8.png" alt="Logo UNL" height="110">
+    </header>
+
+    <nav>
+        <a href="index.html">Inicio</a>
+        <a href="Institucion_Educativa.html">Institución Educativa</a>
+        <div class="dropdown">
+            <a href="#" style="cursor: default;">📘 Cuentos</a>
+            <div class="dropdown-content">
+                <a href="Cuento.html">Cuento 1</a>
+                <a href="Cuento2.html">Cuento 2</a>
+                <a href="Cuento3.html">Cuento 3</a>
+                <a href="Cuento4.html">Cuento 4</a>
+            </div>
+        </div>
+    </nav>
+
+    <h1 class="main-title">Cuentos, Tradiciones y Leyendas</h1>
+
+    <div class="recuadro">
+        <h2>LEYENDA DE LA PROVINCIA DE PIÑAS</h2>
+        <p style="text-align: justify; font-size: 1.15rem; margin-top: 15px;">
+            Los Gagones es una de las leyendas más conocidas de la provincia de Piñas...
+        </p>
+    </div>
+
+    <div style="text-align: center; margin: 40px 0;">
+        <button onclick="abrirModal()" class="pestana">
+            📖 Cuento interactivo
+        </button>
+    </div>
+
+    <!-- MODAL -->
+    <div id="modalCuento" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Los Gagones - Cuento Interactivo</h3>
+                <span class="close" onclick="cerrarModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <p>Desde tiempos antiguos, en la parroquia San Jacinto, una de las más antiguas del cantón Piñas, provincia de El Oro, las noches de luna llena siempre han tenido un aire misterioso. Entre sus calles empedradas, rodeadas de cafetales y casas de madera, existió una leyenda muy interesante: una historia que advertía a los jóvenes sobre las consecuencias de irse a vivir juntos sin antes casarse por la iglesia.</p>
+
+                <p>La gente decía que existían unos seres tenebrosos llamados gagones que aparecían para castigar a quienes formaban un hogar sin recibir el sacramento del matrimonio. «Se escuchan aullar los gatos por los techos de las casas. Por ahí andan los gagones». «Yo creo que sí son. No hay duda».</p>
+
+                <p>Los gagones eran criaturas misteriosas; nadie los había visto nunca, pero su presencia era inconfundible. Se decía que eran parecidos a los gatos y salían de noche, justo después del toque de campanas de las nueve. Se arrastraban por los callejones, cruzaban los cafetales y subían hasta las casas, buscando a parejas que vivían juntas sin haberse casado. Su ataque era silencioso pero devastador: se pegaban a las rodillas de las personas como si tuvieran ventosas y, con una fuerza sobrenatural, les arrancaban la rótula.</p>
+
+                <p>El miedo a los gagones creció tanto que incluso durante las fiestas patronales en honor a San Jacinto, los jóvenes se portaban con más cuidado, pues se decía que los espíritus se molestaban si veían a las parejas en pecado. «Hay que tener cuidado». «¿Pero cuidado de qué?» «¿No has escuchado hablar de los gagones?» «Ahora que lo dices, sí. Son peligrosos».</p>
+
+                <p>Un día, dos jóvenes enamorados de San Jacinto, de nombre Josué y Allison, desafiando las advertencias de sus familias, decidieron mudarse juntos sin casarse. Alquilaron una pequeña casita en las afueras del pueblo, en el sitio Las Antenas. Durante varias semanas todo fue alegría, pero una noche decidieron ir a pasear a la roca de la Virgen de la Merced, ubicada en dicho sitio.</p>
+
+                <p>Los dos jóvenes empezaron a escuchar sonidos extraños y un lamento largo y agudo. «¿Escuchaste eso? Se escuchan como gatos». «Mi amor, tengo miedo». «Tranquilízate». Fue entonces cuando aparecieron los gagones, que procedieron a atacar a Josué. Él intentó levantarse y salir corriendo, pero sintió un dolor terrible en la rodilla. Allison, que quiso correr a ayudarlo, cayó al suelo entre gritos.</p>
+
+                <p>Al día siguiente fueron encontrados por los vecinos, pálidos y sin poder caminar. La noticia se regó como pólvora. «¡Ah, mi rodilla! Alguien que me ayude, por favor». «Hay que pedir ayuda».</p>
+
+                <p>Desde aquel día, la historia se convirtió en una advertencia. Las madres del barrio comenzaron a aconsejar a sus hijos, y las campanas de la capilla central de San Jacinto comenzaron a sonar con más fuerza en cada matrimonio, como si quisieran espantar a los espíritus. «Cuando crezcas, tienes que casarte por la iglesia». «¿Pero por qué?» «Porque el amor...» «Entiendo, abuelita».</p>
+
+                <p>Hoy, muchos en San Jacinto y en la ciudad de Piñas creen que los gagones no son reales, sino una leyenda inventada por los mayores para recordar a todos que el compromiso, el respeto y la unión bajo la bendición de Dios siguen siendo pilares importantes para la vida en paz. Sin embargo, las leyendas, aunque parezcan inventadas, siempre encierran una verdad simbólica. Es así que el eco de los gagones continúa rondando por si alguien olvida casarse como Dios manda.</p>
+
+                <p>Como moraleja, esta leyenda nos dice que los gagones no son reales, pero que el amor necesita raíces tan profundas como los cafetales de San Jacinto. Solo florece cuando se cultiva con respeto, compromiso y fe. Quienes caminan juntos sin honrar sus promesas ante Dios y la comunidad corren el riesgo de perder el rumbo.</p>
+
+                <p style="text-align: center; font-weight: bold;">Gracias por ver y escuchar esta leyenda.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="video-section">
+        <h2 style="color: #1a3c5e; margin-bottom: 25px;">Video del Cuento</h2>
+        <video controls>
+            <source src="LEYENDA LOS GAGONES.mp4" type="video/mp4">
+            Tu navegador no soporta el elemento de video.
+        </video>
+    </div>
+
+    <div class="actividades-section">
+        <h2 style="text-align: center; color: #1a3c5e; margin-bottom: 30px;">Actividades</h2>
+        <div class="actividades-grid">
+            <div class="quiz-container">
+                <h2>Cuestionario Interactivo</h2>
+                <iframe src="https://wayground.com/join?gc=12945225" allowfullscreen></iframe>
+            </div>
+            <div class="actividad-extra">
+                <iframe allow="fullscreen; autoplay; allow-top-navigation-by-user-activation" allowfullscreen width="795" height="690" frameborder="0" src="https://es.educaplay.com/juego/29956104-actividad_leyenda_los_gagones.html"></iframe>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <div>
+                <img src="imagen3.png" alt="Logo UE PJA" style="height: 180px; border-radius: 12px;">
+            </div>
+            <div>
+                <strong>Barrio San Sebastián</strong><br>
+                Loja - Ecuador<br><br>
+                ☎️ <strong>07 257-0916</strong> Teléfono de la institución<br>
+                📧 <strong>uepja.edu.ec</strong> Correo de la institución<br><br>
+                <a href="https://maps.app.goo.gl/s2GG83kJZN9yPL1BA" target="_blank" style="color: #a0d8ff;">
+                    📍 Ver ubicación en el mapa
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function abrirModal() {
+            document.getElementById('modalCuento').style.display = 'flex';
+        }
+
+        function cerrarModal() {
+            document.getElementById('modalCuento').style.display = 'none';
+        }
+
+        window.onclick = function(event) {
+            const modal = document.getElementById('modalCuento');
+            if (event.target === modal) {
+                cerrarModal();
+            }
+        }
+    </script>
+</body>
+</html>

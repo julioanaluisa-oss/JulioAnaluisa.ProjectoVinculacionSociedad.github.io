@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="es">
+    <meta charset="utf_8">
+    <!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proyecto Vinculación con la Sociedad</title>
+    <style>
+       :root {
+            --primary: #1e6b1e;
+            --secondary: #0f4c0f;
+            --accent: #f4a261;
+            --dark: #1a1a2e;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            line-height: 1.7;
+            color: var(--dark);
+            background: #5989b9;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--secondary), var(--primary));
+            color: white;
+            padding: 1.5rem 5%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 20px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        .header-content h1 {
+            font-size: 2rem;
+            margin-bottom: 8px;
+        }
+
+        .header-content p {
+            opacity: 0.95;
+        }
+
+        nav {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            padding: 1rem 5%;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 25px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        /* Submenú */
+        .menu-cuento {
+            position: relative;
+        }
+
+        .submenu {
+            display: none;
+            position: absolute;
+            background-color: white;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+            border-radius: 8px;
+            min-width: 200px;
+            top: 100%;
+            left: 0;
+            padding: 10px 0;
+            z-index: 200;
+        }
+
+        .menu-cuento:hover .submenu {
+            display: block;
+        }
+
+        .submenu a {
+            display: block;
+            padding: 12px 20px;
+            color: var(--dark);
+        }
+
+        .submenu a:hover {
+            background-color: #f0f0f0;
+            color: var(--primary);
+        }
+
+        .main-content {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 5%;
+        }
+
+        .hero {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .hero h2 {
+            font-size: 2.2rem;
+            color: var(--secondary);
+            margin-bottom: 20px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            padding: 35px;
+            margin-bottom: 40px;
+            transition: transform 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .card img {
+            width: 100%;
+            max-height: 320px;
+            object-fit: cover;
+            border-radius: 12px;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+        }
+
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 50px 5% 30px;
+            margin-top: 60px;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            justify-content: space-between;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        @media (max-width: 768px) {
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+            header {
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-content">
+            <h1>PROYECTO VINCULACIÓN CON LA SOCIEDAD</h1>
+            <p>Cuentos, costumbres, tradiciones y saberes para la interculturalidad</p>
+        </div>
+        <img src="imagen8.png" alt="LOGO UNL" style="height: 110px; border-radius: 8px;">
+    </header>
+
+    <nav>
+        <a href="index.html">🏠 Inicio</a>
+        <a href="Institucion_Educativa.html">🏫 Institución Educativa</a>
+        
+        <div class="menu-cuento">
+            <a href="#">📖 Cuentos ▼</a>
+            <div class="submenu">
+                <a href="Cuento.html">Cuento 1</a>
+                <a href="Cuento2.html">Cuento 2</a>
+                <a href="Cuento3.html">Cuento 3</a>
+                <a href="Cuento4.html">Cuento 4</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="main-content">
+
+        <div class="hero">
+            <h2>"Cuentos, costumbres, tradiciones y saberes para la interculturalidad en instituciones educativas"</h2>
+        </div>
+
+        <!-- Primera sección -->
+        <div class="card">
+            <div class="content-grid">
+                <div>
+                    <h3>¿De dónde provienen estos cuentos, historias y leyendas?</h3>
+                    <p style="margin-top: 20px; font-size: 1.05rem;">
+                        Todas estas narraciones existen desde hace muchos años. Su principal finalidad es responder a las necesidades de las personas en su cultura: explicar el mundo, enseñar valores, fortalecer la identidad y transmitir conocimientos.
+                    </p>
+                    <p style="margin-top: 15px; font-size: 1.05rem;">
+                        La forma más antigua y valiosa de transmitirlos ha sido siempre la **tradición oral**.
+                    </p>
+                </div>
+                <div>
+                    <img src="imagen1.jpg" alt="Foto CCT">
+                </div>
+            </div>
+        </div>
+
+        <!-- Segunda sección -->
+        <div class="card">
+            <div class="content-grid">
+                <div>
+                    <h3>Su finalidad en este proyecto</h3>
+                    <p style="margin-top: 20px; font-size: 1.05rem;">
+                        Evitar que estas tradiciones se pierdan para las siguientes generaciones. En la era digital actual, muchas de estas historias y saberes ancestrales están en riesgo de desaparecer.
+                    </p>
+                    <p style="margin-top: 15px; font-size: 1.05rem;">
+                        Este proyecto busca revalorizar y mantener viva nuestra rica herencia cultural.
+                    </p>
+                </div>
+                <div>
+                    <img src="imagen2.jpg" alt="Niños y relatos">
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <div>
+                <img src="imagen3.png" alt="LOGOPJA" style="height: 130px;">
+            </div>
+            <div>
+                <strong>Barrio San Sebastián</strong><br>
+                Loja - Ecuador<br><br>
+                ☎️ <strong>07 257-0916</strong><br>
+                📧 uepja.edu.ec<br><br>
+                <a href="https://maps.app.goo.gl/s2GG83kJZN9yPL1BA" 
+                   target="_blank" 
+                   style="color: #FF9800; text-decoration: none;">
+                    📍 Ver ubicación en el mapa
+                </a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
+</html>

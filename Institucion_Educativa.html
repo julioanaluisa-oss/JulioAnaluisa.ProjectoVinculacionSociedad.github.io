@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unidad Educativa Pío Jaramillo Alvarado</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary: #1e6b1e;
+            --secondary: #0f4c0f;
+            --accent: #f4a261;
+            --dark: #1a1a2e;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            line-height: 1.7;
+            color: var(--dark);
+            background: #f8f9fa;
+        }
+
+        /* HEADER IMPACTANTE */
+        header {
+            background: linear-gradient(135deg, var(--secondary), var(--primary));
+            color: white;
+            padding: 2.5rem 0;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 2;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 5%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 40px;
+        }
+
+        .header-text h1 {
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+        }
+
+        .header-text p {
+            font-size: 1.3rem;
+            max-width: 600px;
+        }
+
+        /* NAVEGACIÓN */
+        nav {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(12px);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            padding: 1.1rem 5%;
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 600;
+            transition: all 0.4s;
+        }
+
+        nav a:hover {
+            color: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        /* MENÚ CUENTOS CON SUBMENÚ */
+        .menu-cuento {
+            position: relative;
+        }
+
+        .menu-cuento > a {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+        }
+
+        .menu-cuento > a i {
+            font-size: 0.75rem;
+            transition: transform 0.3s;
+        }
+
+        .menu-cuento:hover > a i {
+            transform: rotate(180deg);
+        }
+
+        .submenu {
+            display: block;
+            position: absolute;
+            top: calc(100% + 10px);
+            left: 0;
+            background: white;
+            padding: 10px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+            min-width: 160px;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-8px);
+            transition: all 0.3s ease;
+            z-index: 1001;
+        }
+
+        .menu-cuento:hover .submenu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .submenu a {
+            display: block;
+            padding: 8px 12px;
+            border-radius: 8px;
+            white-space: nowrap;
+        }
+
+        .submenu a:hover {
+            background: #f0f7f0;
+            color: var(--primary);
+            transform: none;
+        }
+
+        /* Contenido principal */
+        .main-content {
+            max-width: 1200px;
+            margin: 40px auto 80px;
+            padding: 0 5%;
+        }
+
+        .section {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+            padding: 45px;
+            margin-bottom: 40px;
+            transition: all 0.5s ease;
+        }
+
+        .section:hover {
+            transform: translateY(-10px);
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .section img {
+            width: 100%;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #1e6b1e, #2e8e2e);
+            color: white;
+            padding: 14px 32px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            margin: 20px 0;
+            transition: all 0.4s;
+            box-shadow: 0 8px 20px rgba(30, 107, 30, 0.3);
+        }
+
+        .btn:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 30px rgba(30, 107, 30, 0.4);
+        }
+
+        /* VENTANA EMERGENTE (modal) */
+        .modal {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            margin: 0;
+            border: none;
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 420px;
+            width: 90%;
+            box-shadow: 0 25px 60px rgba(0,0,0,0.3);
+        }
+
+        .modal::backdrop {
+            background: rgba(26, 26, 46, 0.55);
+            backdrop-filter: blur(3px);
+        }
+
+        .modal-images {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .modal-images img {
+            width: 100%;
+            height: 140px;
+            object-fit: cover;
+            border-radius: 14px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+
+        .modal h3 {
+            color: var(--secondary);
+            font-size: 1.4rem;
+            margin-bottom: 16px;
+        }
+
+        .modal p {
+            font-size: 1.02rem;
+        }
+
+        .modal-close {
+            display: block;
+            margin: 24px auto 0;
+            background: linear-gradient(135deg, #1e6b1e, #2e8e2e);
+            color: white;
+            border: none;
+            padding: 10px 28px;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .modal-close:hover {
+            transform: translateY(-2px);
+        }
+
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 70px 5% 40px;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 768px) {
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-content">
+            <div class="header-text">
+                <h1>Unidad Educativa<br>"Pío Jaramillo Alvarado"</h1>
+                <p>57 años formando con excelencia y valores en Loja</p>
+            </div>
+            <img src="imagen8.png" alt="LOGO UNL" style="height: 160px;">
+        </div>
+    </header>
+
+    <nav>
+        <a href="index.html">🏠 Inicio</a>
+        <a href="Institucion_Educativa.html">🏫 Institución Educativa</a>
+        <div class="menu-cuento">
+            <a href="#">📖 Cuentos <i class="fas fa-chevron-down"></i></a>
+            <div class="submenu">
+                <a href="Cuento.html">Cuento 1</a>
+                <a href="Cuento2.html">Cuento 2</a>
+                <a href="Cuento3.html">Cuento 3</a>
+                <a href="Cuento4.html">Cuento 4</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="main-content">
+
+        <!-- Información General -->
+        <div class="section">
+            <div class="content-grid">
+                <div>
+                    <h2>Historia y Trayectoria</h2>
+                    <p style="margin-top: 20px; font-size: 1.1rem;">
+                        La Unidad Educativa “Pío Jaramillo Alvarado” es una de las instituciones más prestigiosas y tradicionales de Loja. 
+                        Con más de <strong>57 años</strong> de historia, se ha consolidado como referente en educación básica y bachillerato al sur del país.
+                    </p>
+                </div>
+                <div>
+                    <img src="imagen4.webp" alt="Unidad Educativa Pío Jaramillo Alvarado">
+                </div>
+            </div>
+        </div>
+
+        <!-- Visión -->
+        <button class="btn" style="margin-left: 20px;" onclick="document.getElementById('modal-vision').showModal()">🌟 Visión</button>
+        <dialog id="modal-vision" class="modal">
+            <img src="imagen5.jpeg" alt="Visión">
+            <h3>🌟 Visión</h3>
+            <p>Consolidarnos como la Unidad Educativa humanista de confianza y reconocimiento social, que se mantenga a la vanguardia de la educación con propuestas pedagógicas innovadoras.</p>
+            <button class="modal-close" onclick="document.getElementById('modal-vision').close()">Cerrar</button>
+        </dialog>
+        <div class="section">
+            <div class="content-grid">
+                <div>
+                    <p style="font-size: 1.08rem;">
+                        Consolidarnos como la Unidad Educativa humanista de confianza y reconocimiento social, que se mantenga a la vanguardia de la educación con propuestas pedagógicas innovadoras.
+                    </p>
+                </div>
+                <div>
+                    <img src="imagen5.jpeg" alt="Visión">
+                </div>
+            </div>
+        </div>
+
+        <!-- Misión -->
+        <button class="btn" style="margin-left: 20px;" onclick="document.getElementById('modal-mision').showModal()">🎯 Misión</button>
+        <dialog id="modal-mision" class="modal">
+            <img src="imagen6.jpeg" alt="Misión">
+            <h3>🎯 Misión</h3>
+            <p>Somos una Unidad Educativa en continua mejora que brinda una formación humanística-integral, acorde con las últimas tendencias pedagógicas, científicas y tecnológicas.</p>
+            <button class="modal-close" onclick="document.getElementById('modal-mision').close()">Cerrar</button>
+        </dialog>
+        <div class="section">
+            <div class="content-grid">
+                <div>
+                    <p style="font-size: 1.08rem;">
+                        Somos una Unidad Educativa en continua mejora que brinda una formación humanística-integral, acorde con las últimas tendencias pedagógicas, científicas y tecnológicas.
+                    </p>
+                </div>
+                <div>
+                    <img src="imagen6.jpeg" alt="Misión">
+                </div>
+            </div>
+        </div>
+
+        <!-- Docentes -->
+        <button class="btn" style="margin-left: 20px;" onclick="document.getElementById('modal-docentes').showModal()">👨‍🏫 Docentes</button>
+        <dialog id="modal-docentes" class="modal">
+            <img src="imagen7.jpeg" alt="Docentes">
+            <h3>👨‍🏫 Docentes</h3>
+            <p>Contamos con aproximadamente <strong>115 docentes</strong> altamente calificados, distribuidos en jornadas matutina, vespertina y nocturna. Profesionales comprometidos con la excelencia académica y la formación integral de nuestros estudiantes.</p>
+            <button class="modal-close" onclick="document.getElementById('modal-docentes').close()">Cerrar</button>
+        </dialog>
+        <div class="section">
+            <div class="content-grid">
+                <div>
+                    <p style="font-size: 1.08rem;">
+                        Contamos con aproximadamente <strong>115 docentes</strong> altamente calificados, distribuidos en jornadas matutina, vespertina y nocturna. 
+                        Profesionales comprometidos con la excelencia académica y la formación integral de nuestros estudiantes.
+                    </p>
+                </div>
+                <div>
+                    <img src="imagen7.jpeg" alt="Docentes">
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <footer>
+        <div style="max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 40px; justify-content: space-between;">
+            <div>
+                <img src="imagen3.png" alt="LOGOPJA" style="height: 140px;">
+            </div>
+            <div>
+                <h3>Barrio San Sebastián</h3>
+                <p>Loja - Ecuador</p><br>
+                <p>☎️ <strong>07 257-0916</strong></p>
+                <p>📧 uepja.edu.ec</p><br>
+                <a href="https://maps.app.goo.gl/s2GG83kJZN9yPL1BA" target="_blank" style="color: var(--accent);">
+                    📍 Ver ubicación en el mapa
+                </a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
